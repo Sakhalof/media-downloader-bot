@@ -1,4 +1,3 @@
-
 import os
 import re
 import shutil
@@ -47,7 +46,6 @@ def download(
 
     url = request.url.strip()
     parsed = urlparse(url)
-
     if parsed.scheme not in ("http", "https") or not parsed.hostname:
         raise HTTPException(400, "Invalid URL")
 
@@ -55,7 +53,6 @@ def download(
         raise HTTPException(400, "Invalid format")
 
     folder = Path(tempfile.mkdtemp(prefix="media_"))
-
     options = {
         "outtmpl": str(folder / "%(title).80s_%(id)s.%(ext)s"),
         "noplaylist": False,
@@ -100,7 +97,6 @@ def download(
             )
 
         archive = folder / "media_collection.zip"
-
         with zipfile.ZipFile(
             archive, "w", zipfile.ZIP_DEFLATED
         ) as z:
@@ -117,7 +113,9 @@ def download(
     except HTTPException:
         cleanup(folder)
         raise
+
     except Exception as error:
         cleanup(folder)
         raise HTTPException(
             422, f"Download failed: {str(error)[:250]}"
+        )
